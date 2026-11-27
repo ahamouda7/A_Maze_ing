@@ -43,11 +43,14 @@ class MazeDisplay:
         self.wall = "██"
         self.passage = "  "
         # Entry & Exit emojies for Mac
-        self.exit = f"{self.yellow}꩜ {self.reset}"
-        self.entry = f"{self.yellow}Ⓐ {self.reset}"
+        # self.exit = f"{self.yellow}꩜ {self.reset}"
+        # self.entry = f"{self.yellow}Ⓐ {self.reset}"
         # Entry & Exit emojies for Windows
         # self.exit = "🚩"
-        # self.entry = f"{self.yellow}⚽︎{self.reset}"
+        # self.entry = f"{self.yellow}⚽︎{self.reset}" 
+        # Entry & Exit emojies for Linux
+        self.exit = f"{self.yellow}🕳 {self.reset}"
+        self.entry = f"{self.yellow}⚽︎ {self.reset}"
         self.number_42 = f"{self.red}██{self.reset}"
 
     def set_color(self, choosen_color: int) -> None:
@@ -151,9 +154,11 @@ class MazeDisplay:
                 # Display Path
                 if self.path and ((x, y) in self.path):
                     # For Mac
-                    maze[cy][cx] = f"{self.red}Ⓐ {self.reset}"
+                    # maze[cy][cx] = f"{self.red}Ⓐ {self.reset}"
                     # For Windows
                     # maze[cy][cx] = f"{self.red}⚽︎{self.reset}"
+                    # For Linux
+                    maze[cy][cx] = f"{self.red}⚽︎ {self.reset}"
 
         x, y = entry
         maze[y * 2 + 1][x * 2 + 1] = ENTRY
